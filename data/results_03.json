@@ -1,0 +1,12 @@
+{
+  "pixel_dates": 56560896,
+  "cpu_s": 4.885194898999998,
+  "gpu_kernel_s": 0.0639637559999926,
+  "gpu_end_to_end_s": 0.7506358899999839,
+  "speedup_kernel": 76.37442208679182,
+  "speedup_end_to_end": 6.508075305325599,
+  "index_share_of_pipeline": 0.0023844389124399743,
+  "amdahl_ceiling": 1.002390138050614,
+  "overall_speedup": 1.0020221381232122,
+  "gpu_matches_cpu": true
+}

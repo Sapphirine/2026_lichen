@@ -1,0 +1,7 @@
+model,coordinates,recall,recall %,precision %,control false sites,median error (m)
+local qwen2.5:7b,LLM decimals,0/25,0,,0,
+local qwen2.5:7b,code v1,9/25,36,100.0,0,0.0
+local qwen2.5:7b,code v2 + LLM fallback,10/25,40,100.0,0,0.0
+remote gpt-4o-mini,LLM decimals,18/25,72,83.0,0,29.0
+remote gpt-4o-mini,code v1,10/25,40,100.0,0,0.0
+remote gpt-4o-mini,code v2 + LLM fallback,22/25,88,100.0,0,0.0

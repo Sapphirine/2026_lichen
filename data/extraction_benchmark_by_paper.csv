@@ -1,0 +1,73 @@
+model,method,doc,true sites,found,returned,median error (m)
+local qwen2.5:7b,llm,Ailly_N_Nambwandja,2,0,0,
+local qwen2.5:7b,llm,Belguidoum et al. 2022,3,0,0,
+local qwen2.5:7b,llm,De los Rios et al. 2022,2,0,0,
+local qwen2.5:7b,llm,Hinchliffe et al. 2017,1,0,0,
+local qwen2.5:7b,llm,Jech et al. 2023,2,0,0,
+local qwen2.5:7b,llm,Jung et al. 2019,6,0,0,
+local qwen2.5:7b,llm,Jung et al. 2023,1,0,0,
+local qwen2.5:7b,llm,Kuusinen et al. 2020,1,0,0,
+local qwen2.5:7b,llm,Moreira-Grez et al. 2019,1,0,0,
+local qwen2.5:7b,llm,Noh et al. 2021,2,0,0,
+local qwen2.5:7b,llm,Woltynska et al. 2023,2,0,0,
+local qwen2.5:7b,llm,Zedda & Rambold 2009,2,0,0,
+local qwen2.5:7b,v1,Ailly_N_Nambwandja,2,2,2,0.0
+local qwen2.5:7b,v1,Belguidoum et al. 2022,3,0,0,
+local qwen2.5:7b,v1,De los Rios et al. 2022,2,1,1,0.0
+local qwen2.5:7b,v1,Hinchliffe et al. 2017,1,1,1,0.0
+local qwen2.5:7b,v1,Jech et al. 2023,2,0,0,
+local qwen2.5:7b,v1,Jung et al. 2019,6,2,2,83.0
+local qwen2.5:7b,v1,Jung et al. 2023,1,1,1,0.0
+local qwen2.5:7b,v1,Kuusinen et al. 2020,1,1,1,0.0
+local qwen2.5:7b,v1,Moreira-Grez et al. 2019,1,1,1,0.0
+local qwen2.5:7b,v1,Noh et al. 2021,2,0,0,
+local qwen2.5:7b,v1,Woltynska et al. 2023,2,0,0,
+local qwen2.5:7b,v1,Zedda & Rambold 2009,2,0,0,
+local qwen2.5:7b,v2,Ailly_N_Nambwandja,2,2,2,0.0
+local qwen2.5:7b,v2,Belguidoum et al. 2022,3,0,0,
+local qwen2.5:7b,v2,De los Rios et al. 2022,2,1,1,0.0
+local qwen2.5:7b,v2,Hinchliffe et al. 2017,1,1,1,0.0
+local qwen2.5:7b,v2,Jech et al. 2023,2,0,0,
+local qwen2.5:7b,v2,Jung et al. 2019,6,2,2,83.0
+local qwen2.5:7b,v2,Jung et al. 2023,1,1,1,0.0
+local qwen2.5:7b,v2,Kuusinen et al. 2020,1,1,1,0.0
+local qwen2.5:7b,v2,Moreira-Grez et al. 2019,1,1,1,0.0
+local qwen2.5:7b,v2,Noh et al. 2021,2,0,0,
+local qwen2.5:7b,v2,Woltynska et al. 2023,2,1,1,0.0
+local qwen2.5:7b,v2,Zedda & Rambold 2009,2,0,0,
+remote gpt-4o-mini,llm,Ailly_N_Nambwandja,2,2,2,201.0
+remote gpt-4o-mini,llm,Belguidoum et al. 2022,3,0,0,
+remote gpt-4o-mini,llm,De los Rios et al. 2022,2,2,2,29.0
+remote gpt-4o-mini,llm,Hinchliffe et al. 2017,1,1,1,34.0
+remote gpt-4o-mini,llm,Jech et al. 2023,2,2,2,40.0
+remote gpt-4o-mini,llm,Jung et al. 2019,6,6,5,52.0
+remote gpt-4o-mini,llm,Jung et al. 2023,1,1,1,0.0
+remote gpt-4o-mini,llm,Kuusinen et al. 2020,1,1,1,0.0
+remote gpt-4o-mini,llm,Moreira-Grez et al. 2019,1,1,1,1.0
+remote gpt-4o-mini,llm,Noh et al. 2021,2,2,4,22.0
+remote gpt-4o-mini,llm,Woltynska et al. 2023,2,0,2,
+remote gpt-4o-mini,llm,Zedda & Rambold 2009,2,0,2,
+remote gpt-4o-mini,v1,Ailly_N_Nambwandja,2,2,2,0.0
+remote gpt-4o-mini,v1,Belguidoum et al. 2022,3,0,0,
+remote gpt-4o-mini,v1,De los Rios et al. 2022,2,2,2,0.0
+remote gpt-4o-mini,v1,Hinchliffe et al. 2017,1,1,1,0.0
+remote gpt-4o-mini,v1,Jech et al. 2023,2,1,1,2.0
+remote gpt-4o-mini,v1,Jung et al. 2019,6,2,2,83.0
+remote gpt-4o-mini,v1,Jung et al. 2023,1,1,1,0.0
+remote gpt-4o-mini,v1,Kuusinen et al. 2020,1,1,1,0.0
+remote gpt-4o-mini,v1,Moreira-Grez et al. 2019,1,0,0,
+remote gpt-4o-mini,v1,Noh et al. 2021,2,0,0,
+remote gpt-4o-mini,v1,Woltynska et al. 2023,2,0,0,
+remote gpt-4o-mini,v1,Zedda & Rambold 2009,2,0,0,
+remote gpt-4o-mini,v2,Ailly_N_Nambwandja,2,2,2,0.0
+remote gpt-4o-mini,v2,Belguidoum et al. 2022,3,0,0,
+remote gpt-4o-mini,v2,De los Rios et al. 2022,2,2,2,0.0
+remote gpt-4o-mini,v2,Hinchliffe et al. 2017,1,1,1,0.0
+remote gpt-4o-mini,v2,Jech et al. 2023,2,2,2,40.0
+remote gpt-4o-mini,v2,Jung et al. 2019,6,6,5,21.0
+remote gpt-4o-mini,v2,Jung et al. 2023,1,1,1,0.0
+remote gpt-4o-mini,v2,Kuusinen et al. 2020,1,1,1,0.0
+remote gpt-4o-mini,v2,Moreira-Grez et al. 2019,1,1,1,1.0
+remote gpt-4o-mini,v2,Noh et al. 2021,2,2,4,0.0
+remote gpt-4o-mini,v2,Woltynska et al. 2023,2,2,2,0.0
+remote gpt-4o-mini,v2,Zedda & Rambold 2009,2,2,2,0.0

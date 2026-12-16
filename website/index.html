@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namib Desert Lichen Analysis</title>
+<style>
+:root{
+  --cream:#E6F4EA;      /* page: light mint */
+  --cream-deep:#C4DECD; /* rules and borders */
+  --paper:#F6FBF7;      /* panels */
+  --ink:#23272A;        /* text */
+  --muted:#5F5A52;      /* secondary text */
+  --lichen:#E8861C;     /* Teloschistes capensis orange: the one accent */
+  --lichen-ink:#9A4F05; /* the same orange, dark enough for text */
+  --font:"Times New Roman",Times,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--cream);color:var(--ink);font:19px/1.6 var(--font)}
+a{color:var(--lichen-ink);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--lichen);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.prose{max-width:66ch}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:56px;align-items:center;padding:56px 0 36px}
+h1{font-weight:700;font-size:clamp(44px,6vw,80px);line-height:1;letter-spacing:-.015em;margin:0 0 26px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;font-size:19px}
+.btn{display:inline-block;padding:10px 22px;border-radius:999px;text-decoration:none;font-weight:700}
+.btn.primary{background:var(--ink);color:var(--cream)}
+.btn.quiet{border:1.5px solid var(--ink);color:var(--ink)}
+.credit{font-size:16px;color:var(--muted);margin-top:26px;max-width:46ch}
+
+figure.map{margin:0}
+#nam{width:100%;height:auto;display:block;cursor:crosshair;touch-action:none}
+#nam .land{fill:var(--paper);stroke:var(--ink);stroke-width:1.4}
+#nam .grat{stroke:var(--cream-deep);stroke-width:1}
+#nam .grat-l{font:13px var(--font);fill:var(--muted)}
+#nam .box{fill:rgba(232,134,28,.16);stroke:var(--lichen);stroke-width:2}
+#nam .pt{fill:var(--ink)}
+#nam .pt-site{fill:var(--lichen);stroke:var(--ink);stroke-width:1}
+#nam .pt-l{font:14px var(--font);fill:var(--ink)}
+.readout{font-size:18px;min-height:58px;margin:10px 0 0;padding:9px 14px;border-left:4px solid var(--cream-deep);background:var(--paper)}
+.readout b{font-variant-numeric:tabular-nums}
+.readout .ok{color:#3F6B1F}.readout .no{color:#A12B1C}
+
+/* app */
+.app{padding:8px 0 56px}
+.frame{background:#fff;border:1px solid var(--cream-deep);border-radius:10px;overflow:hidden}
+.frame iframe{display:block;width:100%;height:1500px;border:0}
+
+/* side tabs */
+.docs{display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;padding:40px 0 48px;border-top:1px solid var(--cream-deep)}
+.tablist{display:flex;flex-direction:column;gap:4px;position:sticky;top:24px;align-self:start}
+.tablist button{all:unset;cursor:pointer;font:700 20px/1.3 var(--font);padding:10px 14px;border-left:4px solid transparent;color:var(--muted)}
+.tablist button:hover{color:var(--ink)}
+.tablist button[aria-selected="true"]{color:var(--ink);border-left-color:var(--lichen);background:var(--paper)}
+.tablist button:focus-visible{outline:3px solid var(--lichen);outline-offset:2px}
+.panel[hidden]{display:none}
+.panel h2{font-size:36px;line-height:1.15;font-weight:700;margin:0 0 16px}
+.panel h3{font-size:22px;font-weight:700;margin:0 0 6px}
+.panel section + section{margin-top:44px}
+p{margin:0 0 16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:22px;max-width:900px}
+.two > div{border-top:3px solid var(--ink);padding-top:14px}
+.tradeoff{width:100%;border-collapse:collapse;font-size:17px;margin-top:18px;max-width:900px}
+.tradeoff th,.tradeoff td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--cream-deep);vertical-align:top}
+.tradeoff th{border-bottom:2px solid var(--ink)}
+.outimg{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--cream-deep);background:#fff;margin-top:6px}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:22px}
+.legend h3{font-size:19px}
+.legend p{font-size:17px;line-height:1.5}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:8px 0 0;max-width:760px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--cream-deep)}
+ol.steps li::before{content:counter(s);font:700 24px/1.25 var(--font);color:var(--lichen-ink)}
+.stats{display:flex;gap:44px;flex-wrap:wrap;margin:30px 0 10px}
+.stats div{font-size:16px;color:var(--muted);max-width:210px}
+.stats strong{display:block;font:700 42px/1.1 var(--font);color:var(--ink)}
+.note{font-size:16px;color:var(--muted)}
+footer{padding:32px 0 56px;border-top:1px solid var(--cream-deep);font-size:16px;color:var(--muted)}
+
+@media (max-width:880px){
+  .hero{grid-template-columns:1fr;gap:28px;padding-top:36px}
+  .docs{grid-template-columns:1fr;gap:20px}
+  .tablist{position:static;flex-direction:row;flex-wrap:wrap}
+  .tablist button{border-left:0;border-bottom:4px solid transparent}
+  .tablist button[aria-selected="true"]{border-bottom-color:var(--lichen)}
+  .legend{grid-template-columns:1fr 1fr}
+  .frame iframe{height:1800px}
+}
+@media (max-width:560px){.two,.legend{grid-template-columns:1fr} .wrap{padding:0 18px} body{font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>Namib Desert Lichen Analysis</h1>
+      <div class="actions">
+        <a class="btn primary" href="#app">Use App</a>
+        <a class="btn quiet" id="space-link" href="#" target="_blank" rel="noopener">Open on Hugging Face</a>
+      </div>
+      <p class="credit">Emilia Topp-Johnson, EECS E6893 Big Data Analytics, Columbia University, Fall 2026. A pilot for fieldwork at the Gobabeb – Namib Research Institute in 2027.</p>
+    </div>
+    <figure class="map">
+      <svg id="nam" viewBox="0 0 600 565" role="img" aria-labelledby="namtitle">
+        <title id="namtitle">Map of Namibia showing the Central Namib training area near Gobabeb. Move the pointer over the map to read latitude and longitude.</title>
+        <g id="grat"></g>
+        <path id="land" class="land" d="M495.2,49.6 L503.8,47.8 L512.0,46.1 L521.5,44.4 L529.1,43.0 L531.0,42.6 L549.3,44.2 L557.3,45.3 L560.1,46.4 L563.7,49.3 L570.4,56.2 L568.6,56.0 L556.4,57.4 L551.7,59.3 L541.2,67.5 L539.0,66.4 L536.5,64.7 L534.4,64.2 L529.8,66.2 L525.2,68.6 L520.1,71.9 L515.9,75.1 L514.6,76.9 L508.0,83.6 L505.9,84.7 L504.0,85.2 L503.2,84.9 L502.4,82.0 L498.4,75.2 L491.9,66.4 L490.1,65.5 L488.8,65.2 L484.0,65.6 L470.1,68.1 L458.4,70.2 L440.5,73.8 L421.2,76.7 L409.3,78.5 L399.0,79.0 L399.0,87.8 L399.0,105.5 L399.0,123.3 L399.0,141.0 L399.1,158.7 L399.1,176.4 L399.1,194.2 L399.1,211.9 L399.2,229.6 L399.2,237.3 L398.8,239.0 L392.9,239.0 L379.5,239.0 L368.2,239.0 L359.1,239.0 L359.1,249.5 L359.1,262.0 L359.1,274.5 L359.1,286.9 L359.2,299.4 L359.2,311.8 L359.2,324.3 L359.2,336.7 L359.2,349.2 L359.2,358.6 L359.2,359.7 L359.2,377.9 L359.2,397.2 L359.2,416.6 L359.2,435.9 L359.2,455.2 L359.2,474.6 L359.2,493.9 L359.2,513.2 L359.2,519.3 L355.1,519.3 L346.9,521.6 L341.6,524.7 L339.3,528.5 L336.3,530.8 L332.5,531.6 L330.8,533.5 L331.3,536.6 L329.8,538.9 L326.5,540.5 L321.0,540.0 L313.6,537.5 L304.0,536.9 L292.4,538.2 L284.1,537.6 L279.0,535.0 L273.7,533.5 L268.0,533.1 L264.7,532.0 L257.9,530.1 L256.6,526.7 L255.8,524.2 L253.9,521.5 L253.7,519.4 L255.2,517.7 L255.4,515.1 L254.3,511.4 L252.5,509.7 L249.8,509.8 L248.2,508.4 L247.5,505.5 L246.0,503.3 L242.2,501.1 L237.3,502.8 L235.0,505.3 L233.6,509.2 L232.4,511.2 L231.8,514.5 L231.5,516.9 L230.2,519.4 L228.9,520.4 L227.6,519.9 L225.0,520.9 L219.5,524.6 L217.9,526.6 L213.4,523.0 L200.3,509.8 L195.6,506.4 L188.8,498.2 L173.7,473.1 L171.5,468.2 L168.6,456.1 L165.3,447.0 L164.9,441.8 L166.5,438.9 L165.6,434.9 L163.9,431.3 L158.7,426.6 L157.2,411.0 L153.8,400.9 L154.5,392.5 L152.9,384.9 L152.7,380.1 L153.5,370.8 L150.7,360.1 L145.1,349.7 L140.1,334.7 L139.3,328.1 L139.9,310.4 L138.9,303.2 L139.0,294.7 L137.0,285.9 L136.1,281.1 L137.5,277.3 L138.4,278.5 L139.8,279.0 L140.8,274.0 L141.0,269.5 L138.5,258.5 L132.9,247.3 L118.9,228.9 L115.5,221.9 L113.6,216.1 L98.0,191.9 L91.4,174.9 L86.7,160.1 L81.7,153.3 L58.3,105.5 L53.1,97.8 L43.8,88.7 L41.6,85.6 L38.1,76.9 L31.0,65.3 L29.3,54.4 L28.9,42.0 L29.7,32.6 L36.1,31.6 L40.6,29.1 L44.6,28.9 L48.5,30.9 L52.7,31.0 L54.4,30.7 L61.9,31.0 L66.3,28.7 L71.4,26.4 L74.4,24.4 L78.5,22.4 L84.0,20.3 L87.2,20.5 L91.0,21.3 L96.1,22.1 L99.0,23.5 L102.5,27.9 L107.8,31.9 L111.7,34.3 L116.2,37.4 L117.5,38.6 L119.5,39.3 L120.7,39.5 L129.0,39.0 L136.6,38.6 L144.7,38.6 L160.0,38.6 L175.3,38.6 L190.6,38.7 L205.9,38.7 L221.2,38.7 L236.5,38.7 L251.9,38.8 L267.2,38.8 L273.4,38.8 L284.4,38.9 L295.9,39.1 L297.1,39.3 L298.4,40.2 L299.5,41.0 L303.5,46.5 L308.7,52.3 L313.0,55.0 L318.2,56.6 L323.1,57.3 L327.6,56.9 L335.1,57.6 L345.6,59.5 L356.5,60.0 L367.8,59.3 L375.7,60.3 L380.3,63.1 L385.0,65.0 L389.8,66.0 L396.3,65.4 L404.5,63.3 L411.5,63.6 L414.7,65.2 L416.7,65.2 L428.7,62.9 L438.4,61.1 L453.0,58.1 L465.0,55.7 L482.7,52.1 L495.2,49.6 Z"/>
+        <rect class="box" x="112.0" y="195.5" width="80.0" height="152.1"><title>Central Namib: where the training labels are</title></rect>
+        <circle class="pt" cx="161.6" cy="306.8" r="4"/><text class="pt-l" x="169.6" y="318.8">Gobabeb</text>
+        <line x1="145.4" y1="284.9" x2="198.0" y2="270.9" stroke="#23272A" stroke-width="1"/>
+        <circle class="pt-site" cx="145.4" cy="284.9" r="4.5"/><text class="pt-l" x="201.0" y="274.9">Hinchliffe et al. site</text>
+        <g id="cur" visibility="hidden" pointer-events="none">
+          <line id="cx" y1="0" y2="565" stroke="#23272A" stroke-width=".8" stroke-dasharray="3 3"/>
+          <line id="cy" x1="0" x2="600" stroke="#23272A" stroke-width=".8" stroke-dasharray="3 3"/>
+        </g>
+      </svg>
+      <figcaption class="readout" id="readout" aria-live="polite">Move the pointer over the map to read latitude and longitude.</figcaption>
+    </figure>
+  </header>
+</div>
+
+<div class="wrap">
+  <div class="docs">
+    <div class="tablist" role="tablist" aria-label="About the app" aria-orientation="vertical">
+      <button role="tab" id="t-guide" aria-controls="p-guide" aria-selected="true">User Guide</button>
+      <button role="tab" id="t-output" aria-controls="p-output" aria-selected="false" tabindex="-1">Output</button>
+      <button role="tab" id="t-process" aria-controls="p-process" aria-selected="false" tabindex="-1">Process</button>
+    </div>
+
+    <div>
+      <!-- User Guide -->
+      <div class="panel" role="tabpanel" id="p-guide" aria-labelledby="t-guide">
+        <section>
+          <h2>Choosing a Source</h2>
+          <p class="prose">You can either start with a paper source and have the app extract the sites within Namibia to select from, or put in latitude and longitude coordinates directly.</p>
+          <div class="two">
+            <div>
+              <h3>From a Paper</h3>
+              <p>On Tab 1, paste a link to a paper (a web page or a PDF) or upload a PDF file. Select <em>Extract sites</em>. The app lists every study site it finds. You can then select <em>Use this site in tab 2</em> to send its coordinates to the maps.</p>
+            </div>
+            <div>
+              <h3>From Coordinates</h3>
+              <p>On Tab 2, type a latitude and longitude inside Namibia, set the two sliders, and select <em>Make maps</em>. A new area takes about a minute because the app downloads fresh satellite images. Places that have been mapped previously will appear immediately.</p>
+            </div>
+          </div>
+        </section>
+        <section>
+          <h2>Sliders</h2>
+          <table class="tradeoff">
+            <thead><tr><th scope="col">Slider</th><th scope="col">Significance</th><th scope="col">Increasing</th><th scope="col">Decreasing</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Square size</strong><br>1 to 10 km</td><td>The width of the area mapped around your point. Each pixel is 20 m, so a 3 km square is 150 × 150 pixels.</td><td>Seeing a whole lichen field and what surrounds it</td><td>Faster maps and a close look at one site</td></tr>
+              <tr><td><strong>Max scenes</strong><br>6 to 36</td><td>How many Sentinel-2 images from 2023–2026 are combined, using the least cloudy image from each month.</td><td>Steadier maps where fog and cloud are frequent</td><td>A quick first look</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- Output -->
+      <div class="panel" role="tabpanel" id="p-output" aria-labelledby="t-output" hidden>
+        <section>
+          <h2>Output</h2>
+          <p class="prose">Every request returns the same four maps, centred on your point (the cyan cross). Switch between them with the tabs under the summary, and hover over any map to read the latitude and longitude under the pointer, with the lichen probability and suitability at that spot.</p>
+          <img class="outimg" src="images/app_output.png" alt="Four map panels for the Hinchliffe et al. site: a sand-coloured true-colour image crossed by vehicle tracks; a lichen probability map with a dark brown block in the centre; a suitability map that is yellow in the south-east; and a was-here map with red patches beside the black lichen area.">
+          <div class="legend">
+            <div><h3>True colour</h3><p>The median of all the scenes, roughly as your eye would see it. Lichen fields look slightly darker than the bare quartz gravel around them, and vehicle tracks show as pale lines.</p></div>
+            <div><h3><span class="swatch" style="background:#8B3A0B"></span>Lichen today</h3><p>The classifier's probability that each pixel is a lichen field now, from 98 satellite features. Dark brown is likely lichen; pale is likely bare ground.</p></div>
+            <div><h3><span class="swatch" style="background:#E3D81B"></span>Suitability</h3><p>How closely the terrain and fog exposure match places where lichen grows, whatever the ground looks like. Yellow is the most suitable.</p></div>
+            <div><h3><span class="swatch" style="background:#E8211C"></span>Was-here</h3><p>Red marks ground that is highly suitable (0.7 or more) but has little lichen today (below 0.3). These are places to visit, not proof that lichen was lost.</p></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Process -->
+      <div class="panel" role="tabpanel" id="p-process" aria-labelledby="t-process" hidden>
+        <section>
+          <h2>Process</h2>
+          <ol class="steps">
+            <li><div><strong>Read the paper.</strong> The app pulls the text from the web page or PDF and keeps only the passages that contain something that looks like a coordinate.</div></li>
+            <li><div><strong>Find the sites.</strong> GPT-4o mini lists each study site with its coordinates exactly as written and a word-for-word quote.</div></li>
+            <li><div><strong>Check the quote.</strong> The quote is searched for in the paper, and any site whose quote isn't there is flagged in the <em>quote_verified</em> column.</div></li>
+            <li><div><strong>Convert in code.</strong> A parser turns text such as “S 23° 03.383′, E 14° 38.071′” into −23.0564, 14.6345, handling the many ways papers write degrees, minutes and seconds.</div></li>
+            <li><div><strong>Keep Namibian sites.</strong> Sites outside Namibia stay in the table for reference but can't be sent to the maps.</div></li>
+          </ol>
+          <div class="stats" aria-label="Benchmark results on 13 papers with 25 verified sites">
+            <div><strong>88%</strong>of 25 verified sites found across 13 papers</div>
+            <div><strong>100%</strong>of found sites placed exactly, with no invented sites</div>
+            <div><strong>72%</strong>found, about 29 m off, when the model did the arithmetic itself</div>
+          </div>
+          <p class="note prose">From the project's benchmark of GPT-4o mini with code conversion, on papers from Namibia, South Africa, Chile, Antarctica, Algeria, Finland, Australia and the United States.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="wrap app" id="app">
+  <div class="frame"><iframe id="space" title="Namib Desert Lichen Analysis app" loading="lazy" allow="clipboard-write"></iframe></div>
+</div>
+
+</main>
+<footer>
+  <div class="wrap">Sentinel-2 Level-2A imagery and the Copernicus 30 m elevation model via the Microsoft Planetary Computer. Namibia outline from Natural Earth. Example site from Hinchliffe et al. (2017), <em>Frontiers in Microbiology</em> 8:2083.</div>
+</footer>
+
+<script>
+// ---- the app's address: your gradio.live link for testing, or https://<username>-<space-name>.hf.space ----
+const SPACE_URL = 'https://e3506110-namib-lichen-explorer.hf.space';   // Hugging Face Space (for Colab testing, paste a gradio.live link here instead)
+// ------------------------------------------------------------------------------------------------------------
+document.getElementById('space').src = SPACE_URL;
+document.getElementById('space-link').href = SPACE_URL;
+
+// side tabs (arrow keys move between them; the URL hash opens one directly, e.g. #process)
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function show(tab, focus) {
+  tabs.forEach(t => {
+    const on = t === tab;
+    t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  });
+  if (focus) tab.focus();
+  try { history.replaceState(null, '', '#' + tab.id.slice(2)); } catch (e) { /* some previews block this; the tabs still work */ }
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => show(t));
+  t.addEventListener('keydown', e => {
+    const d = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1}[e.key];
+    if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
+  });
+});
+let start; try { start = tabs.find(t => '#' + t.id.slice(2) === location.hash); } catch (e) {}
+if (start) show(start);
+
+// map: the projection used to draw the outline (equirectangular, scaled by cos 23°S)
+const P = {"LON0": 11.0, "LAT1": -16.5, "k": 0.9205048534524404, "sx": 43.45441509621185, "W": 600, "H": 565};
+const toXY = (lon, lat) => [(lon - P.LON0) * P.k * P.sx, (P.LAT1 - lat) * P.sx];
+const toLL = (x, y) => [P.LON0 + x / (P.k * P.sx), P.LAT1 - y / P.sx];
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('nam'), grat = document.getElementById('grat');
+const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; return e; };
+for (let lon = 12; lon <= 24; lon += 2) { const [x] = toXY(lon, 0); grat.append(el('line', {x1: x, x2: x, y1: 0, y2: P.H, class: 'grat'}), el('text', {x: x + 3, y: P.H - 6, class: 'grat-l'}, lon + '°E')); }
+for (let lat = -28; lat <= -18; lat += 2) { const [, y] = toXY(0, lat); grat.append(el('line', {x1: 0, x2: P.W, y1: y, y2: y, class: 'grat'}), el('text', {x: 4, y: y - 4, class: 'grat-l'}, (-lat) + '°S')); }
+
+const land = document.getElementById('land'), out = document.getElementById('readout'), cur = document.getElementById('cur');
+const cx = document.getElementById('cx'), cy = document.getElementById('cy');
+svg.addEventListener('pointermove', e => {
+  const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  const p = pt.matrixTransform(svg.getScreenCTM().inverse()), [lon, lat] = toLL(p.x, p.y);
+  cur.setAttribute('visibility', 'visible');
+  cx.setAttribute('x1', p.x); cx.setAttribute('x2', p.x); cy.setAttribute('y1', p.y); cy.setAttribute('y2', p.y);
+  const inside = land.isPointInFill(new DOMPoint(p.x, p.y));
+  const central = lat > -24.5 && lat < -21.0 && lon > 13.8 && lon < 15.8;
+  const msg = !inside ? '<br><span class="no">Outside Namibia</span>'
+            : central ? '<br><span class="ok">Central Namib: inside the training area.</span>' : '';
+  out.innerHTML = `<b>${lat.toFixed(4)}, ${lon.toFixed(4)}</b>${msg}`;
+});
+svg.addEventListener('pointerleave', () => cur.setAttribute('visibility', 'hidden'));
+</script>
+</body>
+</html>

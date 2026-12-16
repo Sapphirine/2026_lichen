@@ -1,0 +1,17 @@
+# Gradio itself is installed by Hugging Face from sdk_version in README.md
+numpy
+pandas
+requests
+joblib
+# IMPORTANT: pin to the exact version that saved your .joblib models.
+# In Colab run:  import sklearn; print(sklearn.__version__)   and put that number here.
+scikit-learn==1.6.1
+plotly
+shapely
+pyproj
+pystac-client
+planetary-computer
+odc-stac
+openai
+pypdf
+beautifulsoup4

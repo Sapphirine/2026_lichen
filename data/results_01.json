@@ -1,0 +1,25 @@
+{
+  "scenes_used": 224,
+  "pct_pixel_dates_kept": 0.9656599676214465,
+  "n_lichen_px": 10834,
+  "n_bare_px": 145243,
+  "n_blocks": 104,
+  "ndvi_median_auc": 0.7596551286878463,
+  "best_feature": "brightness_med",
+  "best_feature_auc": 0.8986920175791512,
+  "cv_auc_ndvi_only": 0.7395774954527995,
+  "cv_auc_top5": 0.9347340446109289,
+  "cv_auc_all": 0.9899257453275794,
+  "top10_features": [
+    "brightness_med",
+    "BSCI_med",
+    "S2REP_range",
+    "ND_B05_B06_med",
+    "ND_B11_B12_med",
+    "SWIR_ratio_med",
+    "RE_slope_med",
+    "ND_B04_B06_med",
+    "S2REP_sd",
+    "ND_B04_B07_med"
+  ]
+}

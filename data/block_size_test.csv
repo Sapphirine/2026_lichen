@@ -1,0 +1,4 @@
+model,features,"AUC, 1 km blocks","AUC, 3 km blocks"
+NDVI median only (baseline),1,0.738,0.717
+Top-5 ranked features,5,0.929,0.911
+All 196 features,196,0.99,0.982

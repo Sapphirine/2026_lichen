@@ -1,0 +1,9 @@
+feature group,features,spatial-CV AUC (1 km)
+NDVI only,1,0.738
+Brightness only,4,0.924
+Red edge only,88,0.984
+SWIR only,68,0.98
+All except brightness & BSCI,188,0.987
+Medians only,49,0.971
+Time-series stats only,147,0.975
+All,196,0.99

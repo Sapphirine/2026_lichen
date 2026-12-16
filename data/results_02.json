@@ -1,0 +1,13 @@
+{
+  "study_area_km": [
+    20.14,
+    20.02
+  ],
+  "labeled_px": 156174,
+  "blocks": 107,
+  "chrono_auc_ndvi": 0.7225912794755813,
+  "chrono_auc_all": 0.9346372934829799,
+  "loss_km2": 4.6812,
+  "suitability_auc": 0.8861543803166536,
+  "was_here_km2": 29.305200576782227
+}

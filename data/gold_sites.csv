@@ -1,0 +1,26 @@
+doc,site,lat,lon,complete
+Hinchliffe et al. 2017,sampling mound,-23.056383,14.634517,True
+Ailly_N_Nambwandja,Swartbank experimental site,-23.298097,14.842253,True
+Ailly_N_Nambwandja,Utuseb experimental sites,-23.247683,14.775139,True
+De los Rios et al. 2022,coastal site,-23.056389,14.645,True
+De los Rios et al. 2022,inland site near Gobabeb,-23.558889,15.0375,True
+Jung et al. 2023,Pan de Azucar met station,-25.984167,-70.615278,True
+Jung et al. 2019,Las Lomitas 1,-25.984444,-70.615556,False
+Jung et al. 2019,Las Lomitas 2,-25.983333,-70.616111,False
+Jung et al. 2019,Las Lomitas 3,-25.983889,-70.605,False
+Jung et al. 2019,"plot 26°00'47""",-26.013056,-70.599444,False
+Jung et al. 2019,"plot 26°00'31""",-26.008611,-70.606389,False
+Jung et al. 2019,"plot 26°01'39""",-26.0275,-70.567778,False
+Jech et al. 2023,Greasewood site,38.151714,-109.754942,True
+Jech et al. 2023,Sagebrush site,38.185028,-109.769292,True
+Moreira-Grez et al. 2019,study area NE of Perth,-29.216944,116.686944,True
+Belguidoum et al. 2022,1 Beni Ouartilene,36.433333,4.9,False
+Belguidoum et al. 2022,2 Beni Chebana,36.465,4.876111,False
+Belguidoum et al. 2022,3 Beni Mouhli,36.5075,4.915,False
+Noh et al. 2021,Megaspora (Ms),-62.239106,-58.758006,False
+Noh et al. 2021,Pseudephebe (Pp),-62.229718,-58.781304,False
+Woltynska et al. 2023,GR,-62.16336,-58.46022,False
+Woltynska et al. 2023,HL,-62.166,-58.49272,False
+Kuusinen et al. 2020,Pirkanmaa,61.333333,24.483333,True
+Zedda & Rambold 2009,Flaminkvlakte / Luiperskop,-31.283333,18.6,True
+Zedda & Rambold 2009,Moedverloren,-31.45,18.433333,True

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lichen Loss Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+:root { --bg:#F4EEE4; --ink:#16242A; --muted:#5B6A6E; --rust:#A84A12; --teal:#2F6F78; --line:#D9CFBF; --card:#FFFDF9; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121B1F; --ink:#EDE6DA; --muted:#9AA7AA; --rust:#E0884E; --teal:#6FB3BC; --line:#2E3B40; --card:#1A262B; } }
+:root[data-theme="dark"] { --bg:#121B1F; --ink:#EDE6DA; --muted:#9AA7AA; --rust:#E0884E; --teal:#6FB3BC; --line:#2E3B40; --card:#1A262B; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 'IBM Plex Sans', Arial, sans-serif; }
+header { max-width:1100px; margin:0 auto; padding:40px 16px 8px; }
+.eyebrow { font:600 12px/1 'IBM Plex Sans'; letter-spacing:.12em; text-transform:uppercase; color:var(--rust); }
+h1 { font:700 clamp(28px,4.4vw,46px)/1.1 'Space Grotesk', Arial, sans-serif; margin:10px 0 12px; max-width:22ch; }
+.lede { font-size:18px; color:var(--muted); max-width:62ch; margin:0; }
+main { max-width:1100px; margin:0 auto; padding:16px; display:grid; grid-template-columns: 340px 1fr; gap:28px; align-items:start; }
+@media (max-width: 820px) { main { grid-template-columns:1fr; } }
+.steps { display:flex; flex-direction:column; gap:10px; }
+.step { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; cursor:pointer; text-align:left; color:inherit; font:inherit; }
+.step[aria-current="true"] { border-color:var(--rust); box-shadow: inset 3px 0 0 var(--rust); }
+.step h2 { font:600 17px/1.3 'Space Grotesk', Arial, sans-serif; margin:0 0 4px; }
+.step p { margin:0; font-size:14.5px; color:var(--muted); }
+.mapwrap { position:sticky; top:16px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+.maptitle { font:600 18px/1.3 'Space Grotesk', Arial, sans-serif; margin:2px 0 10px; }
+svg { width:100%; height:auto; display:block; }
+.legend { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--muted); margin-top:8px; flex-wrap:wrap; }
+.legend canvas { border-radius:3px; }
+.note { font-size:13px; color:var(--muted); margin-top:10px; }
+.tip { position:fixed; pointer-events:none; background:var(--ink); color:var(--bg); font-size:12.5px; padding:6px 8px; border-radius:6px; opacity:0; }
+.limits { max-width:1100px; margin:8px auto 48px; padding:0 16px; }
+.limits h2 { font:600 20px/1.3 'Space Grotesk', Arial, sans-serif; }
+.limits li { margin-bottom:6px; color:var(--muted); }
+.loader { font-size:14px; color:var(--muted); margin-top:8px; }
+.loader input { font:inherit; }
+</style>
+</head>
+<body>
+<header>
+  <p class="eyebrow">E6893 Final Project · Central Namib, 2017–2026</p>
+  <h1 id="bigidea">Where lichen grows in the Central Namib, and where it may have faded since 2017</h1>
+  <p class="lede">Ten years of Sentinel-2 imagery, cleaned of coastal fog and scored by a model trained on mapped lichen fields, show where lichen grows today, where it grew a few years ago, and where it ought to grow but doesn't.</p>
+</header>
+<main>
+  <div class="steps" role="tablist" aria-label="Story steps">
+    <button class="step" data-step="0"><h2>1 · Lichen today</h2><p>Probability that each 200 m cell is a lichen field in 2023–2026. Darker means more lichen-like.</p></button>
+    <button class="step" data-step="1"><h2>2 · Lichen in 2017–2020</h2><p>The same model applied to the earlier imagery. Compare with today.</p></button>
+    <button class="step" data-step="2"><h2>3 · Where it faded</h2><p>Early minus late. Red cells lost lichen-like signal; blue cells gained it.</p></button>
+    <button class="step" data-step="3"><h2>4 · Where it should be</h2><p>Terrain and fog say lichen should grow here, but the imagery sees little today. These are places to check on the ground.</p></button>
+  </div>
+  <div class="mapwrap">
+    <p class="maptitle" id="maptitle"></p>
+    <svg id="map" viewBox="0 0 640 640" role="img" aria-label="Map of the study area"></svg>
+    <div class="legend" id="legend"></div>
+    <p class="note" id="note"></p>
+    <p class="loader" id="loader" hidden>Couldn't load <code>d3_grid.json</code> automatically. Choose the file from notebook 02: <input type="file" id="file" accept=".json"></p>
+  </div>
+</main>
+<section class="limits">
+  <h2>What this map can and can't say</h2>
+  <ul>
+    <li>Each Sentinel-2 pixel is 20 m across here, much larger than a lichen thallus: the model detects lichen <em>fields</em>, not individual lichens.</li>
+    <li>Labels are hand-drawn from satellite basemaps and a published study site; they are few and carry judgment.</li>
+    <li>Fog the mask missed can still dim a few dates. Change is measured between four-year medians to dampen that.</li>
+    <li>“Should be here” is a probability from terrain and fog exposure, not proof of past lichen. Field checks at Gobabeb in 2027 are the real test.</li>
+  </ul>
+</section>
+<div class="tip" id="tip"></div>
+<script>
+const STEPS = [
+  { key:'p_late',  title:'Lichen-field probability, 2023–2026', scale:'prob' },
+  { key:'p_early', title:'Lichen-field probability, 2017–2020', scale:'prob' },
+  { key:'loss',    title:'Change in lichen probability, early minus late', scale:'div' },
+  { key:'was_here',title:'Should be lichen, but little seen today', scale:'was' },
+];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const svg = d3.select('#map'); const tip = d3.select('#tip');
+let DATA = null, cur = 0;
+
+function draw() {
+  if (!DATA) return;
+  const S = STEPS[cur], cells = DATA.cells;
+  d3.selectAll('.step').attr('aria-current', (d, i, n) => (+n[i].dataset.step === cur) + '');
+  d3.select('#maptitle').text(S.title);
+  const lon = d3.extent(cells, d => d.lon), lat = d3.extent(cells, d => d.lat);
+  const proj = d3.geoMercator().fitExtent([[20, 20], [620, 620]],
+    { type:'MultiPoint', coordinates:[[lon[0], lat[0]], [lon[1], lat[1]]] });
+  const midLat = (lat[0] + lat[1]) / 2;
+  const dLon = DATA.cell_m / (111320 * Math.cos(midLat * Math.PI / 180)), dLat = DATA.cell_m / 110540;
+  const pa = proj([lon[0], midLat]), pb = proj([lon[0] + dLon, midLat - dLat]);
+  const sw = Math.abs(pb[0] - pa[0]) + 0.5, sh = Math.abs(pb[1] - pa[1]) + 0.5;
+  const color = S.scale === 'prob' ? d3.scaleSequential(d3.interpolateYlOrBr).domain([0, 1])
+              : S.scale === 'div'  ? d3.scaleDiverging(t => d3.interpolateRdBu(1 - t)).domain([-0.5, 0, 0.5])
+              : (v => v >= 0.25 ? css('--rust') : css('--line'));
+  const vals = cells.filter(d => d[S.key] !== null && d[S.key] !== undefined);
+  const r = svg.selectAll('rect.cell').data(vals, d => d.lon + ',' + d.lat);
+  r.exit().remove();
+  r.enter().append('rect').attr('class', 'cell')
+    .on('mousemove', (e, d) => tip.style('opacity', 1).style('left', e.clientX + 12 + 'px').style('top', e.clientY + 12 + 'px')
+      .html(`today ${fmt(d.p_late)} · 2017–20 ${fmt(d.p_early)}<br>change ${fmt(d.loss)} · suitability ${fmt(d.suit)}`))
+    .on('mouseleave', () => tip.style('opacity', 0))
+    .merge(r)
+    .attr('x', d => proj([d.lon, d.lat])[0] - sw / 2).attr('y', d => proj([d.lon, d.lat])[1] - sh / 2)
+    .attr('width', sw).attr('height', sh)
+    .transition().duration(500).attr('fill', d => color(d[S.key]));
+  // the study mound, annotated
+  svg.selectAll('g.mound').remove();
+  const m = proj(DATA.mound), g = svg.append('g').attr('class', 'mound');
+  g.append('circle').attr('cx', m[0]).attr('cy', m[1]).attr('r', 6).attr('fill', 'none').attr('stroke', css('--ink')).attr('stroke-width', 2);
+  g.append('text').attr('x', m[0] + 10).attr('y', m[1] - 8).attr('fill', css('--ink')).attr('font-size', 13)
+    .attr('font-family', 'IBM Plex Sans').text('Hinchliffe et al. 2017 study mound');
+  legend(S, color); note(S, vals);
+}
+const fmt = v => v === null || v === undefined ? '–' : (+v).toFixed(2);
+function legend(S, color) {
+  const L = d3.select('#legend').html('');
+  if (S.scale === 'was') {
+    L.html(`<span style="display:inline-block;width:14px;height:14px;background:${css('--rust')};border-radius:3px"></span> high suitability, low lichen today`);
+    return;
+  }
+  const c = L.append('canvas').attr('width', 180).attr('height', 12).node(), ctx = c.getContext('2d');
+  const dom = S.scale === 'div' ? [-0.5, 0.5] : [0, 1];
+  for (let i = 0; i < 180; i++) { ctx.fillStyle = color(dom[0] + (dom[1] - dom[0]) * i / 179); ctx.fillRect(i, 0, 1, 12); }
+  L.insert('span', 'canvas').text(S.scale === 'div' ? 'gained' : 'bare');
+  L.append('span').text(S.scale === 'div' ? 'lost' : 'lichen-like');
+}
+function note(S, vals) {
+  const km2 = n => (n * (DATA.cell_m / 1000) ** 2).toFixed(1);
+  const t = {
+    p_late: `${km2(vals.filter(d => d.p_late >= 0.5).length)} km² of cells are more likely lichen than not today.`,
+    p_early: `${km2(vals.filter(d => d.p_early >= 0.5).length)} km² were more likely lichen than not in 2017–2020.`,
+    loss: `${km2(vals.filter(d => d.loss >= 0.3).length)} km² lost at least 0.3 in lichen probability.`,
+    was_here: `${km2(vals.filter(d => d.was_here >= 0.25).length)} km² of candidate cells to check in the field.`,
+  }[S.key];
+  d3.select('#note').text(t);
+}
+d3.selectAll('.step').on('click', (e) => { cur = +e.currentTarget.dataset.step; draw(); });
+document.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { cur = Math.min(3, cur + 1); draw(); }
+                                           if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { cur = Math.max(0, cur - 1); draw(); } });
+function start(d) { DATA = d; draw(); }
+if (window.LICHEN_DATA) start(window.LICHEN_DATA);
+else d3.json('d3_grid.json').then(start).catch(() => {
+  d3.select('#loader').attr('hidden', null);
+  d3.select('#file').on('change', e => { const f = e.target.files[0]; if (!f) return;
+    f.text().then(t => { d3.select('#loader').attr('hidden', true); start(JSON.parse(t)); }); });
+});
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+</script>
+</body>
+</html>
