@@ -11,7 +11,7 @@ This project is also the pilot for a 2027 Fulbright study at the Gobabeb – Nam
 ## Links
 
 - **Live app (Hugging Face Space):** https://huggingface.co/spaces/e3506110/namib-lichen-explorer
-- **Video:** [Watch Presentation](https://youtu.be/La3jEFYUtRE)
+- **Video:** [Watch Presentation](https://www.youtube.com/watch?v=q1hI7jz1yOE)
 - **Demo:** [Watch Demo](https://youtu.be/La3jEFYUtRE)
 - **Report:** [`report/et2833_Final_Paper.pdf`](report/et2833_Final_Paper.pdf)
 - **Slides:** [`et2833_E6893_Final_Presentation.pdf`](slides/et2833_E6893_Final_Presentation.pdf)
