@@ -8,14 +8,13 @@ This project is also the pilot for a 2027 Fulbright study at the Gobabeb – Nam
 
 ## EECS E6893 Big Data Analytics, Fall 2026 (Prof. Ching-Yung Lin)
 
-- Emilia Topp-Johnson — et2833
-
 ## Links
 
 - **Live app (Hugging Face Space):** https://huggingface.co/spaces/e3506110/namib-lichen-explorer
-- **App on its own (for embedding):** https://e3506110-namib-lichen-explorer.hf.space
 - **Video:** `<YouTube link>`
+- **Demo:** [Watch Demo](https://youtu.be/La3jEFYUtRE)
 - **Report:** [`report/et2833_Final_Paper.pdf`](report/et2833_Final_Paper.pdf)
+- **Slides:** [`et2833_E6893_Final_Presentation.pdf`](slides/et2833_E6893_Final_Presentation.pdf)
 
 ---
 
